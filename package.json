@@ -1,8 +1,11 @@
 {
   "dependencies": {
+    "@expo/metro-runtime": "~5.0.4",
     "axios": "^1.11.0",
     "date-fns": "^4.1.0",
+    "expo": "^53.0.20",
     "react-native-toast-message": "^2.3.3",
+    "react-native-web": "~0.20.0",
     "react-router-dom": "^7.8.0",
     "tailwind": "^4.0.0"
   }

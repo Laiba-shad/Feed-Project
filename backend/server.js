@@ -11,8 +11,6 @@ dotenv.config();
 const path = require('path');
 dotenv.config({ path: path.join(__dirname, '.env') });
 
-
-// DEBUG: check env variables
 console.log("EMAIL_USER:", process.env.EMAIL_USER);
 console.log("EMAIL_PASS:", process.env.EMAIL_PASS ? "Loaded" : "Missing");
 
@@ -30,12 +28,12 @@ app.use(cors());
 app.use('/api/v1/auth', require('./routes/authRoutes'));
 
 app.use('/api/v1', require('./routes/userRoute'));
-app.use('/posts', postsRouter);
-const usersRouter = require('./routes/users');
+app.use('/posts', require('../backend/routes/posts'));
+const usersRouter = require('./routes/userRoute');
 app.use('/users', usersRouter);
 
 
     
 app.listen(PORT, () => {
-  console.log(`Server running http://localhost:${PORT}`.bgMagenta);
+  console.log(`Server running http://localhost:${PORT}`);
 });
